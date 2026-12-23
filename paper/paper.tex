@@ -1,0 +1,185 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,hyperref}
+\hypersetup{pdftitle={Similar Copies of a Convex Body as Containment Orders},pdfauthor={Köksal Berkay Denktaş},colorlinks=true,urlcolor=blue,citecolor=blue,linkcolor=blue}
+\newtheorem{theorem}{Theorem}
+\newcommand{\R}{\mathbb R}
+\newcommand{\rot}{\operatorname{Rot}}
+\title[Similar copies as containment orders]{Similar Copies of a Convex Body as Containment Orders}
+\author{K\"oksal Berkay Denkta\c{s}}
+\thanks{ORCID: \href{https://orcid.org/0009-0008-9261-1007}{0009-0008-9261-1007}}
+\subjclass[2020]{06A07, 52A20, 52A10}
+\keywords{order dimension, containment orders, similar ellipses, support functions}
+\begin{document}
+\begin{abstract}
+I answer both parts of a question of Fishburn and Trotter: every finite poset of order dimension at most three can be represented by similar ellipses of any prescribed noncircular aspect ratio. The centers can be collinear. More generally, I show that in every ambient dimension \(d\ge2\), each convex body other than a Euclidean ball is universal for these posets under orientation-preserving similarities. Representing bodies can be chosen arbitrarily close to the given body, and each required containment lies strictly in the interior.
+\end{abstract}
+\maketitle
+
+\section{The question}
+Order dimension is the least number of linear orders whose intersection is the given poset. For a finite poset of dimension at most three, take three such orders (repeating orders when necessary), and write \(R_i(z)\) for the rank (starting at one) of \(z\) in order \(i\). For distinct elements,
+\[
+ z<w \quad\Longleftrightarrow\quad R_i(z)<R_i(w)\quad(i=1,2,3).
+\]
+Fishburn and Trotter \cite[Theorem~1]{FT} represented every finite poset of dimension at most two by similar ellipses with a common center, for each prescribed minor-to-major axis ratio \(0<r<1\). On page~130 they asked whether allowing the centers to move suffices in dimension three for some such ratio, and whether the choice of ratio matters. Throughout, ellipses are filled and closed.
+
+Goel \cite[Proposition~1.2]{Goel} gives a construction with the major axes on one line, using the horizontal intervals to encode two ranks and independently chosen heights to encode the third. This allows the aspect ratio to vary. The fixed-ratio question appears as Open Problem~8.3 in that preprint. Here the centers still lie on a line, but the ellipses rotate.
+
+\begin{theorem}\label{t:ellipse}
+For every \(0<r<1\) and every finite poset of order dimension at most three, there are similar planar ellipses with minor-to-major ratio \(r\), collinear centers, and \(E_z\subseteq E_w\) for distinct \(z,w\) exactly when \(z<w\). In the affirmative case \(E_z\subset\operatorname{int} E_w\).
+\end{theorem}
+
+\newpage
+\section{An explicit ellipse construction}
+The three ranks will control a small translation, dilation and rotation. The rotation is useful because it changes the support in some directions more than in others.
+
+For a compact convex set \(K\), write \(h_K(u)=\max_{x\in K}x\cdot u\). On the unit sphere, \(h_L\ge h_K\) is equivalent to \(K\subseteq L\) by separation. A gap of at least \(\delta>0\) puts even the closed \(\delta\)-neighborhood of \(K\) inside \(L\), since taking this neighborhood adds \(\delta\) to the support. One negative gap rules out inclusion.
+
+Let \(n\) be the number of elements, \(M=2n\), \(D=\operatorname{diag}(1,r)\), and \(\kappa=r^{-1}-r>0\). The empty poset is immediate, so take \(n\ge1\). Write \(\Delta R_i=R_i(w)-R_i(z)\). For the unit vector \(u=(x,y)\), put \(s=(y-x)/\sqrt2\) and define
+\[
+ P_z(u)=R_1(z)(1+s)^2+R_2(z)(1-s)^2+M R_3(z)(1-s^2).
+\]
+For \(z<w\) all three rank increments are at least one, and \(M\ge2\). All three weights are nonnegative and
+\[
+ P_w-P_z\ \ge\ (1+s)^2+(1-s)^2+2(1-s^2)=4.
+\] For \(z\not<w\) with \(z\ne w\), some increment is negative. If it is the first or the second, test \(s=1\) or \(s=-1\), respectively. The gap there is at most \(-4\). Otherwise the third increment is negative and \(s=0\) gives a gap at most \(2(n-1)-M=-2\).
+
+Thus the first two ranks are read at opposite ends of a diameter, and the third on a perpendicular diameter. To realize this polynomial as a support variation, use \(s^2=\frac12-xy\) and put
+\[
+ \begin{split}
+ A_z&=\tfrac32(R_1(z)+R_2(z))+\tfrac M2 R_3(z),\\
+ c_z&=\sqrt2(R_1(z)-R_2(z))(-1,1),\\
+ B_z&=M R_3(z)-R_1(z)-R_2(z).
+ \end{split}
+\]
+Then \(P_z(u)=A_z+c_z\cdot u+B_zxy\). With \(\overline{\mathbb D}\) the closed unit disk, take
+\[
+ E_z(t)=tD c_z+(1+t A_z)\rot(t B_z/\kappa)\,D\overline{\mathbb D}
+ \qquad(t>0).
+\]
+The centers lie on the line spanned by \(D(-1,1)\). I take the support function after applying the same invertible linear map \(D^{-1}\) to every body, which does not change inclusion. The resulting support function is
+\[
+ t c_z\cdot u+(1+tA_z)
+       \big\|[D^{-1}\rot(tB_z/\kappa)D]^{T}u\big\|.
+\]
+For the usual positive rotation, the first variation of the norm at angle zero is \(\kappa xy\): the derivative of the transposed matrix is
+\(\bigl(\begin{smallmatrix}0&1/r\\-r&0\end{smallmatrix}\bigr)\).
+The displayed support is \(1+tP_z(u)+O(t^2)\), uniformly on the circle, since the argument of the norm stays bounded away from zero there for small \(t\). Since there are finitely many elements, choose \(t>0\) so that each remainder is smaller in absolute value than \(t/2\). The signed gaps above survive the two remainders, proving Theorem~\ref{t:ellipse}. The choice of \(t\) may depend on \(r\), as \(\kappa\) tends to zero when the ellipses approach circles.
+
+\newpage
+\section{Which fixed bodies are universal?}
+A direct similarity is a map \(x\mapsto b+\rho Ux\), where \(\rho>0\) and \(U\in SO(d)\). Closeness to the identity means that \(b,\rho,U\) are close to \(0,1,I\), respectively.
+
+\begin{theorem}\label{t:general}
+Let \(d\ge2\) and let \(K\subset\R^d\) be compact and convex with nonempty interior. The following are equivalent:
+\begin{enumerate}
+\item Every finite poset of dimension at most three is the inclusion order of orientation-preserving similar copies of \(K\).
+\item \(K\) is not a Euclidean ball.
+\end{enumerate}
+When \(K\) is not a ball the similarities can be taken arbitrarily close to the identity, with comparable copies nested in the interior.
+\end{theorem}
+
+\begin{proof}
+For balls, the obstruction is Felsner, Fishburn and Trotter \cite[Theorem 2.1]{FFT}: for sufficiently large \(n\), the product of three \(n\)-element chains is not a ball order in any Euclidean dimension. The three coordinate orders, with ties broken by a common linear extension, give the upper bound three. In the Boolean subposet on two levels of each coordinate, each singleton is incomparable with its complement. No linear extension can put two such complements before their matching singletons, since each singleton precedes both other complements. Thus three extensions are necessary.
+
+For the converse I use three ways to enlarge \(K\). Two come from dilations about different boundary points, each with a little extra expansion. The third will combine rotation, translation and dilation. It must grow in some direction while having arbitrarily small growth at two others, where the first two ranks will be tested.
+
+\medskip\noindent\emph{A nested family.}
+
+Suppose \(K\) is not a ball. Translate its centroid to zero (conjugating the final maps back preserves convergence to the identity), so that \(h=h_K>0\) on the sphere. Choose a one-parameter rotation \(T_s\) in a two-dimensional plane which does not preserve \(K\); otherwise the full rotation group would preserve it and its support function would be constant. Put
+\[
+ \dot h(u)=\left.\frac{\mathrm d}{\mathrm ds}h(T_su)\right|_{s=0}
+\]
+where this derivative exists. Every orbit restriction is Lipschitz and absolutely continuous, and is differentiable at almost every time. Let \(\mathcal D\) be the closure of the pairs \((u,\dot h(u))\) just defined. If \(H=\max_{x\in K}\|x\|\) and the angle is \(s\), then
+\[
+ |h(T_su)-h(T_tu)|\le H\|T_su-T_tu\|\le H|s-t|.
+\]
+Thus \(\mathcal D\) is compact. Every unit normal is in its projection, since differentiability times on its orbit approach zero. The closure allows several limiting derivatives over one normal.
+
+To find a nested motion with as little dilation as possible, choose \(a\in\R\), \(c\in\R^d\) to minimize \(a\) subject to
+\begin{equation}\label{e:q}
+ q(u,b):=a h(u)-b+c\cdot u\ge0 \qquad ((u,b)\in\mathcal D).
+\end{equation}
+Feasibility follows from choosing \(c=0\) and \(a\) large. For any feasible pair define
+\[
+ G_s x=e^{as}T_sx+\int_0^s e^{a\tau}T_\tau c\,\mathrm d\tau,\qquad s\ge0.
+\]
+For each fixed \(u\), the support is
+\[
+ f_s(u)=e^{as}h(T_{-s}u)+\int_0^s e^{a\tau}c\cdot T_{-\tau}u\,\mathrm d\tau.
+\]
+It is absolutely continuous on bounded time intervals. At almost every \(s\) its derivative is
+\[
+ \partial_s f_s(u)=e^{as}q(T_{-s}u,\dot h(T_{-s}u))\ge0.
+\]
+The exceptional times may depend on \(u\). Integrating separately for each \(u\) proves \(G_sK\subseteq G_tK\) for \(0\le s\le t\).
+
+Volume gives \(a\ge0\). If \(a=0\), equal volume of nested full-dimensional convex bodies forces equality: any failure of containment in the reverse direction yields a positive-volume difference by convexity and nonempty interior. The fixed centroid then makes the translation integral zero for every \(s\), contradicting the choice of rotations. A minimizer exists: \(a\) lies in a bounded interval along a minimizing sequence and for \(c\ne0\), \eqref{e:q} above \(-c/\|c\|\) gives \(\|c\|\le(a+1)H\). Closedness gives attainment. Thus the optimal \(a>0\).
+
+\medskip\noindent\emph{Two directions of small growth.} Let \(Z\) be the projection of the pairs where \(q=0\) at the minimizer. It is nonempty (otherwise compactness allows decreasing \(a\)) and \(0\in\operatorname{conv}Z\). In fact, if the convex hull missed zero, strict separation would give \(d_0\cdot u>0\) on \(Z\). Then the variation \((\Delta a,\Delta c)=(-1,Ld_0)\), for a suitably large \(L\), increases every active slack. Indeed, the change per unit step is \(-h(u)+Ld_0\cdot u\), positive in a neighborhood of the active pairs. On the compact complement the original slack has a positive minimum if the complement is nonempty. A sufficiently small step is therefore feasible, contradicting minimality. At some actual differentiability point \(u_3\) the slack \(q_3=q(u_3,\dot h(u_3))\) is positive. Otherwise the derivative of every orbit support of \(G_sK\) would vanish almost everywhere and their volumes would be constant despite \(a>0\).
+
+For a normal \(v\), denote its exposed face by \(F(v)=\{p\in K:p\cdot v=h(v)\}\). The faces for \(v\in Z\) cannot share a point \(p\): if they did, any interior point \(x_0\) would give \((p-x_0)\cdot v>0\) for all \(v\in Z\), impossible. If those faces were totally ordered by inclusion, then compactness and the finite intersection property would force a common point. Choose two incomparable faces \(F(v),F(w)\) and points \(p_1\in F(w)\setminus F(v)\), \(p_2\in F(v)\setminus F(w)\). Put \(P_i(u)=h(u)-p_i\cdot u\ge0\). At \(v\) only \(P_1\) is positive and at \(w\) only \(P_2\) is positive.
+
+\medskip\noindent\emph{Choosing the three tests.}
+Let \(n\ge2\), \(N=n-1\), and \(\eta=\min\{P_1(v),P_2(w)\}>0\).
+Choose \(0<\epsilon<\eta/(4NH)\), and set
+\[
+ L_i=P_i+\epsilon h,\qquad
+ F_\Delta(u)=\Delta R_1 L_1(u)+\Delta R_2 L_2(u).
+\]
+If \(\Delta R_1<0\), then \(F_\Delta(v)\le-\eta+2N\epsilon H<-\eta/2\). The same bound holds at \(w\) when \(\Delta R_2<0\). Now choose \(M\) with
+\[
+ Mq_3>N\bigl(L_1(u_3)+L_2(u_3)\bigr).
+\]
+Thus a negative third increment wins at \(u_3\).
+
+The active normals themselves need not be differentiability points. Approximate the active pairs over \(v,w\) by actual derivative pairs in the definition of \(\mathcal D\). Choose their normals \(u_1,u_2\) so close that the respective negative bounds for \(F_\Delta\) remain below \(-\eta/4\), and
+\[
+ MN q(u_i,\dot h(u_i))<\eta/4\qquad (i=1,2).
+\]
+This is possible because \(M\) is already fixed and only finitely many rank differences occur. Consequently the third term cannot reverse either test.
+
+For small \(t>0\) use the copies
+\[
+ K_z(t)=-t(R_1(z)p_1+R_2(z)p_2)
+ +\big[1+t(1+\epsilon)(R_1(z)+R_2(z))\big] G_{tMR_3(z)}K .
+\]
+The direct similarities defining these copies tend to the identity. Their support functions are
+\[
+ -t\sum_{i=1}^2 R_i(z)p_i\cdot u+
+ [1+t(1+\epsilon)(R_1(z)+R_2(z))] f_{tMR_3(z)}(u).
+\] For \(z<w\), replace \(f_{tMR_3(w)}\) by the smaller \(f_{tMR_3(z)}\) in the outer support. The coefficient of this common function in the difference is positive. Using \(f_{tMR_3(z)}\ge h\) gives a support gap of at least
+\[
+ t\big[\Delta R_1(P_1+\epsilon h)+\Delta R_2(P_2+\epsilon h)\big]>0.
+\]
+For distinct \(z,w\) not ordered in this direction, take a negative rank increment and its corresponding test normal. At each of the three fixed normals the first derivative of the support gap is
+\(\Delta R_1(P_1+\epsilon h)+\Delta R_2(P_2+\epsilon h)+M\Delta R_3 q\).
+This is strictly negative at the chosen normal by the construction. Only these three normals require differentiation. All pairs are handled by one sufficiently small \(t\). The empty and singleton cases need no construction.
+\end{proof}
+
+\newpage\subsection*{Example: the square}
+For \(K=[-1,1]^2\), take positive planar rotation. In the open first quadrant \(h(x,y)=x+y\) and \(\dot h=x-y\), so \(a=1,c=0\) gives \(q=2y\). Quarter-turn symmetry gives feasibility everywhere by closure. Approaching \((1,0)\) and \((-1,0)\) by opposite points gives the constraints \(a\pm c_1\ge1\), proving optimality. Neither axial normal has an orbit derivative. The points \(p_1=(-1,0)\), \(p_2=(1,0)\) separate the first two tests, and \(u_3=(1,1)/\sqrt2\) gives positive growth. This is why the proof takes limits of derivative pairs before selecting the test normals.
+
+For a concrete rational variant of this example, take \(\epsilon=1/(4n)\), \(M=4n\). At \(v=(1,0)\) the first negative increment contributes at most \(-2\) before the extra expansion, which can add at most \(2(n-1)\epsilon<1/2\). The second test at \(-v\) is symmetric. At \(u_3\) the two terms together are bounded above by \(2(n-1)(1+\epsilon)\sqrt2<M\sqrt2\). For \(0\le s<1\), replace \(G_s\) by
+\[
+ \widehat G_s=(1-s)^{-1}T_{2\arctan(s/2)}.
+\]
+This has rational entries for rational \(s\) and the same first variation at zero. Nesting persists: writing \(\theta(s)=2\arctan(s/2)\), one has
+\(\widehat G_s=(1-s)^{-1}e^{-\theta(s)}G_{\theta(s)}\).
+The scalar factor is nondecreasing since \(1/(1-s)\ge\theta'(s)\), and every rotated square contains the origin. Thus the tests still work for sufficiently small rational \(t>0\).
+
+\section*{Reproducibility and AI usage}
+I used GPT-6.2 Astra (Ultra) for literature exploration and proof development. Lean checks the three negative rank tests for arbitrary integer increments satisfying the stated bounds and a positive gap after clearing denominators for rational \(s\). The analytic proofs, including the optimization over rotations and translations, are in the paper. Python checks finite rational variants of the ellipse and square constructions. For ellipses the rotation through angle \(\theta\) is replaced by one through \(2\arctan(\theta/2)\), with the same first derivative at zero.
+
+\begin{thebibliography}{9}
+\bibitem{FFT}
+S.~Felsner, P.~C.~Fishburn, and W.~T.~Trotter, Finite three dimensional partial orders which are not sphere orders, \emph{Discrete Math.} \textbf{201} (1999), 101--132.
+\href{https://doi.org/10.1016/S0012-365X(98)00314-8}{DOI}.
+\bibitem{FT}
+P.~C.~Fishburn and W.~T.~Trotter, Containment orders for similar ellipses with a common center, \emph{Discrete Math.} \textbf{256} (2002), 129--136.
+\href{https://doi.org/10.1016/S0012-365X(00)00366-6}{DOI}.
+\bibitem{Goel}
+Dave Goel, The Felsner--Fishburn--Trotter (1999) conjecture is true: not all 4-dimensional posets are planar ellipse orders, preprint, 2026.
+\href{https://hexagonmath.org/pdf/2612.00626v1}{HexagonMath}.
+\end{thebibliography}
+\end{document}

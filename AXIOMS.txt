@@ -1,0 +1,10 @@
+'ContainmentChecks.firstTest' does not depend on any axioms
+'ContainmentChecks.secondTest' does not depend on any axioms
+'ContainmentChecks.thirdTest' does not depend on any axioms
+'ContainmentChecks.positiveAtWitnesses' does not depend on any axioms
+'ContainmentChecks.finiteSignedWitnesses' does not depend on any axioms
+'ContainmentChecks.finiteCayleyNorm' does not depend on any axioms
+'ContainmentChecks.witnessOne' depends on axioms: [propext, Quot.sound]
+'ContainmentChecks.witnessTwo' depends on axioms: [propext, Quot.sound]
+'ContainmentChecks.witnessThree' depends on axioms: [propext, Quot.sound]
+'ContainmentChecks.positiveGap' depends on axioms: [propext, Quot.sound]
